@@ -129,6 +129,7 @@ public class EventService(ApplicationDbContext dbContext, ISessionContextProvide
     private EventDto.Detailed ToPublicDetailedDto(Event e)
     {
         var dto = EventToDetailedDto(e);
+        dto.CanAddToCalendar = EventCalendar.CanCreate(dto.Start, dto.End);
         dto.RegistrationAccessError = RegistrationAccessError(e);
         if (dto.RegistrationAccessError is not null)
             dto.Url = null;
