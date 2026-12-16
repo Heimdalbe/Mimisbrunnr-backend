@@ -4,6 +4,7 @@ using Mimisbrunnr.Domain.Common;
 using Mimisbrunnr.Domain.Events;
 using Mimisbrunnr.Domain.Praesidium;
 using Mimisbrunnr.Domain.Sponsors;
+using Mimisbrunnr.Domain.Verkiezingsmodule;
 using Mimisbrunnr.Shared.Albums.Dtos;
 using Mimisbrunnr.Shared.Accounts.Dtos;
 using Mimisbrunnr.Shared.Common.Dtos;
@@ -12,6 +13,7 @@ using Mimisbrunnr.Shared.Identity;
 using Mimisbrunnr.Shared.Praesidium.Dtos;
 using Mimisbrunnr.Shared.Socials.Dtos;
 using Mimisbrunnr.Shared.Sponsors.Dtos;
+using Mimisbrunnr.Shared.Verkiezingsmodule.Dtos;
 
 namespace Mimisbrunnr.Services.Mappers;
 
@@ -386,5 +388,104 @@ public static class Mappers
         };
     }
 
+    #endregion
+    
+    #region Verkiezingsmodule
+    
+    public static VerkiezingDto.Simple VerkiezingToSimpleDto(Verkiezing verkiezing)
+    {
+        return new VerkiezingDto.Simple
+        {
+            Id = verkiezing.Id,
+            Name = verkiezing.Name,
+            Date = verkiezing.Date,
+            Published = verkiezing.Published,
+        };
+    }
+
+    public static VerkiezingDto.Detailed VerkiezingToDetailedDto(Verkiezing verkiezing)
+    {
+        return new VerkiezingDto.Detailed
+        {
+            Id = verkiezing.Id,
+            Name = verkiezing.Name,
+            Date = verkiezing.Date,
+            Rondes = verkiezing.Rondes.Select(RondeToDetailedDto).ToArray(),
+            Voters = verkiezing.Voters.Select(VoterToDetailedDto).ToArray(),
+            Published = verkiezing.Published,
+        };
+    }
+    
+    public static RondeDto.Simple RondeToSimpleDto(Ronde ronde)
+    {
+        return new RondeDto.Simple
+        {
+            Id = ronde.Id,
+            Name = ronde.Name,
+            Published = ronde.Published,
+        };
+    }
+
+    public static RondeDto.Detailed RondeToDetailedDto(Ronde ronde)
+    {
+        return new RondeDto.Detailed
+        {
+            Id = ronde.Id,
+            Name = ronde.Name,
+            VerkiesbareFuncties = ronde.VerkiesbareFuncties.Select(VerkiesbareFunctieToDetailedDto).ToArray(),
+            Published = ronde.Published,
+        };
+    }
+    
+    public static VerkiesbareFunctieDto.Simple VerkiesbareFunctieToSimpleDto(VerkiesbareFunctie verkiesbareFunctie)
+    {
+        return new VerkiesbareFunctieDto.Simple
+        {
+            Id = verkiesbareFunctie.Id,
+            Name = verkiesbareFunctie.Name,
+            Stembaar = verkiesbareFunctie.Stembaar,
+        };
+    }
+
+    public static VerkiesbareFunctieDto.Detailed VerkiesbareFunctieToDetailedDto(VerkiesbareFunctie verkiesbareFunctie)
+    {
+        return new VerkiesbareFunctieDto.Detailed
+        {
+            Id = verkiesbareFunctie.Id,
+            Name = verkiesbareFunctie.Name,
+            Kandidaten = verkiesbareFunctie.Kandidaten.Select(KandidaatToDetailedDto).ToArray(),
+            Stembaar = verkiesbareFunctie.Stembaar,
+        };
+    }
+    
+    public static KandidaatDto.Simple KandidaatToSimpleDto(Kandidaat kandidaat)
+    {
+        return new KandidaatDto.Simple
+        {
+            Id = kandidaat.Id,
+            Name = kandidaat.Name,
+        };
+    }
+
+    public static KandidaatDto.Detailed KandidaatToDetailedDto(Kandidaat kandidaat)
+    {
+        return new KandidaatDto.Detailed
+        {
+            Id = kandidaat.Id,
+            Name = kandidaat.Name,
+            AantalStemmen = kandidaat.AantalStemmen,
+        };
+    }
+
+    public static VoterDto.Detailed VoterToDetailedDto(Voter voter)
+    {
+        return new VoterDto.Detailed
+        {
+            Id = voter.Id,
+            Account = AccountToDetailedDto(voter.Account),
+            Volmacht = voter.Volmacht is null ? null :AccountToDetailedDto(voter.Volmacht),
+        };
+    }
+    
     #endregion
 }

@@ -15,5 +15,6 @@ public static class AppRoles
     public const string EventEditor = "EventEditor";
     public const string MediaEditor = "MediaEditor";
     public const string SponsorEditor = "SponsorEditor";
+    public const string Kiescomite =  "Kiescomite";
     
 }

@@ -8,7 +8,7 @@ public class GetAccounts(IAccountService accountService) : EndpointWithoutReques
     public override void Configure()
     {
         Get("/api/accounts");
-        Roles(AppRoles.Hmdl);
+        Roles(AppRoles.Kiescomite, AppRoles.Hmdl);
     }
 
     public override Task<Result<AccountResponse.GetAccounts>> ExecuteAsync(CancellationToken ct)
