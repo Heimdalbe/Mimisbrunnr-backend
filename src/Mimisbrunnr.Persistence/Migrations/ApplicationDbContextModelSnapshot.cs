@@ -22,32 +22,6 @@ namespace Mimisbrunnr.Persistence.Migrations
 
             MySqlModelBuilderExtensions.AutoIncrementColumns(modelBuilder);
 
-            modelBuilder.Entity("Mimisbrunnr.Domain.Membership.MembershipFees", b =>
-                {
-                    b.Property<int>("Id").HasColumnType("int");
-                    b.Property<decimal>("FirstYearFee").HasPrecision(18, 2).HasColumnType("decimal(18,2)");
-                    b.Property<decimal>("RenewalFee").HasPrecision(18, 2).HasColumnType("decimal(18,2)");
-                    b.HasKey("Id");
-                    b.ToTable("MembershipFees");
-                    b.HasData(new { Id = 1, FirstYearFee = 12m, RenewalFee = 7m });
-                });
-
-            modelBuilder.Entity("Mimisbrunnr.Domain.Games.SnakeScore", b =>
-                {
-                    b.Property<int>("Id").ValueGeneratedOnAdd().HasColumnType("int");
-                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
-                    b.Property<string>("UserId").IsRequired().HasMaxLength(255).HasColumnType("varchar(255)");
-                    b.Property<int>("Width").HasColumnType("int");
-                    b.Property<int>("Height").HasColumnType("int");
-                    b.Property<int>("Score").HasColumnType("int");
-                    b.HasKey("Id");
-                    b.HasIndex("UserId");
-                    b.HasIndex("Width", "Height", "UserId", "Score");
-                    b.ToTable("SnakeScores");
-                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", null).WithMany()
-                        .HasForeignKey("UserId").OnDelete(DeleteBehavior.Cascade).IsRequired();
-                });
-
             modelBuilder.Entity("AlbumImage", b =>
                 {
                     b.Property<int>("AlbumId")
@@ -308,7 +282,7 @@ namespace Mimisbrunnr.Persistence.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("datetime(6)")
-                        .HasDefaultValue(new DateTime(2026, 10, 12, 14, 52, 44, 461, DateTimeKind.Utc).AddTicks(5851));
+                        .HasDefaultValue(new DateTime(2026, 12, 16, 1, 47, 41, 808, DateTimeKind.Utc).AddTicks(2805));
 
                     b.Property<string>("Email")
                         .IsRequired()
@@ -318,14 +292,14 @@ namespace Mimisbrunnr.Persistence.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("varchar(100)");
 
-                    b.Property<string>("LastName")
-                        .HasMaxLength(100)
-                        .HasColumnType("varchar(100)");
-
                     b.Property<bool>("IsDeleted")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("tinyint(1)")
                         .HasDefaultValue(false);
+
+                    b.Property<string>("LastName")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -335,7 +309,7 @@ namespace Mimisbrunnr.Persistence.Migrations
                     b.Property<DateTime>("UpdatedAt")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("datetime(6)")
-                        .HasDefaultValue(new DateTime(2026, 10, 12, 14, 52, 44, 465, DateTimeKind.Utc).AddTicks(841));
+                        .HasDefaultValue(new DateTime(2026, 12, 16, 1, 47, 41, 809, DateTimeKind.Utc).AddTicks(7187));
 
                     b.Property<string>("UserId")
                         .IsRequired()
@@ -361,12 +335,12 @@ namespace Mimisbrunnr.Persistence.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("datetime(6)")
-                        .HasDefaultValue(new DateTime(2026, 10, 12, 14, 52, 44, 471, DateTimeKind.Utc).AddTicks(7530));
+                        .HasDefaultValue(new DateTime(2026, 12, 16, 1, 47, 41, 813, DateTimeKind.Utc).AddTicks(720));
 
                     b.Property<DateOnly>("Date")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("date")
-                        .HasDefaultValue(new DateOnly(2026, 10, 12));
+                        .HasDefaultValue(new DateOnly(2026, 12, 16));
 
                     b.Property<string>("Description")
                         .IsRequired()
@@ -389,7 +363,7 @@ namespace Mimisbrunnr.Persistence.Migrations
                     b.Property<DateTime>("UpdatedAt")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("datetime(6)")
-                        .HasDefaultValue(new DateTime(2026, 10, 12, 14, 52, 44, 471, DateTimeKind.Utc).AddTicks(8160));
+                        .HasDefaultValue(new DateTime(2026, 12, 16, 1, 47, 41, 813, DateTimeKind.Utc).AddTicks(1053));
 
                     b.HasKey("Id");
 
@@ -409,7 +383,7 @@ namespace Mimisbrunnr.Persistence.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("datetime(6)")
-                        .HasDefaultValue(new DateTime(2026, 10, 12, 14, 52, 44, 500, DateTimeKind.Utc).AddTicks(6940));
+                        .HasDefaultValue(new DateTime(2026, 12, 16, 1, 47, 41, 830, DateTimeKind.Utc).AddTicks(6058));
 
                     b.Property<string>("Description")
                         .IsRequired()
@@ -431,7 +405,7 @@ namespace Mimisbrunnr.Persistence.Migrations
                     b.Property<DateTime>("UpdatedAt")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("datetime(6)")
-                        .HasDefaultValue(new DateTime(2026, 10, 12, 14, 52, 44, 500, DateTimeKind.Utc).AddTicks(7669));
+                        .HasDefaultValue(new DateTime(2026, 12, 16, 1, 47, 41, 830, DateTimeKind.Utc).AddTicks(6409));
 
                     b.Property<string>("Url")
                         .IsRequired()
@@ -454,7 +428,7 @@ namespace Mimisbrunnr.Persistence.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("datetime(6)")
-                        .HasDefaultValue(new DateTime(2026, 10, 12, 14, 52, 44, 509, DateTimeKind.Utc).AddTicks(1248));
+                        .HasDefaultValue(new DateTime(2026, 12, 16, 1, 47, 41, 835, DateTimeKind.Utc).AddTicks(5000));
 
                     b.Property<bool>("IsDeleted")
                         .ValueGeneratedOnAdd()
@@ -470,7 +444,7 @@ namespace Mimisbrunnr.Persistence.Migrations
                     b.Property<DateTime>("UpdatedAt")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("datetime(6)")
-                        .HasDefaultValue(new DateTime(2026, 10, 12, 14, 52, 44, 509, DateTimeKind.Utc).AddTicks(1879));
+                        .HasDefaultValue(new DateTime(2026, 12, 16, 1, 47, 41, 835, DateTimeKind.Utc).AddTicks(5329));
 
                     b.Property<string>("Url")
                         .IsRequired()
@@ -497,7 +471,7 @@ namespace Mimisbrunnr.Persistence.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("datetime(6)")
-                        .HasDefaultValue(new DateTime(2026, 10, 12, 14, 52, 44, 509, DateTimeKind.Utc).AddTicks(8263));
+                        .HasDefaultValue(new DateTime(2026, 12, 16, 1, 47, 41, 835, DateTimeKind.Utc).AddTicks(8911));
 
                     b.Property<bool>("IsDeleted")
                         .ValueGeneratedOnAdd()
@@ -512,7 +486,7 @@ namespace Mimisbrunnr.Persistence.Migrations
                     b.Property<DateTime>("UpdatedAt")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("datetime(6)")
-                        .HasDefaultValue(new DateTime(2026, 10, 12, 14, 52, 44, 509, DateTimeKind.Utc).AddTicks(8746));
+                        .HasDefaultValue(new DateTime(2026, 12, 16, 1, 47, 41, 835, DateTimeKind.Utc).AddTicks(9180));
 
                     b.HasKey("Id");
 
@@ -542,7 +516,7 @@ namespace Mimisbrunnr.Persistence.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("datetime(6)")
-                        .HasDefaultValue(new DateTime(2026, 10, 12, 14, 52, 44, 492, DateTimeKind.Utc).AddTicks(643));
+                        .HasDefaultValue(new DateTime(2026, 12, 16, 1, 47, 41, 823, DateTimeKind.Utc).AddTicks(7327));
 
                     b.Property<string>("Description")
                         .HasMaxLength(2000)
@@ -582,7 +556,7 @@ namespace Mimisbrunnr.Persistence.Migrations
                     b.Property<DateTime>("UpdatedAt")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("datetime(6)")
-                        .HasDefaultValue(new DateTime(2026, 10, 12, 14, 52, 44, 492, DateTimeKind.Utc).AddTicks(1465));
+                        .HasDefaultValue(new DateTime(2026, 12, 16, 1, 47, 41, 823, DateTimeKind.Utc).AddTicks(7670));
 
                     b.Property<string>("Url")
                         .HasMaxLength(4000)
@@ -593,6 +567,63 @@ namespace Mimisbrunnr.Persistence.Migrations
                     b.HasIndex("BannerId");
 
                     b.ToTable("Event", (string)null);
+                });
+
+            modelBuilder.Entity("Mimisbrunnr.Domain.Games.SnakeScore", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("Height")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Score")
+                        .HasColumnType("int");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<int>("Width")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.HasIndex("Width", "Height", "UserId", "Score");
+
+                    b.ToTable("SnakeScores", (string)null);
+                });
+
+            modelBuilder.Entity("Mimisbrunnr.Domain.Membership.MembershipFees", b =>
+                {
+                    b.Property<int>("Id")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("FirstYearFee")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("RenewalFee")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("MembershipFees", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            FirstYearFee = 12m,
+                            RenewalFee = 7m
+                        });
                 });
 
             modelBuilder.Entity("Mimisbrunnr.Domain.Praesidium.Erelid", b =>
@@ -606,7 +637,7 @@ namespace Mimisbrunnr.Persistence.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("datetime(6)")
-                        .HasDefaultValue(new DateTime(2026, 10, 12, 14, 52, 44, 501, DateTimeKind.Utc).AddTicks(3575));
+                        .HasDefaultValue(new DateTime(2026, 12, 16, 1, 47, 41, 831, DateTimeKind.Utc).AddTicks(9586));
 
                     b.Property<int>("ImageId")
                         .HasColumnType("int");
@@ -622,7 +653,7 @@ namespace Mimisbrunnr.Persistence.Migrations
                     b.Property<DateTime>("UpdatedAt")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("datetime(6)")
-                        .HasDefaultValue(new DateTime(2026, 10, 12, 14, 52, 44, 501, DateTimeKind.Utc).AddTicks(4111));
+                        .HasDefaultValue(new DateTime(2026, 12, 16, 1, 47, 41, 831, DateTimeKind.Utc).AddTicks(9910));
 
                     b.HasKey("Id");
 
@@ -644,7 +675,7 @@ namespace Mimisbrunnr.Persistence.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("datetime(6)")
-                        .HasDefaultValue(new DateTime(2026, 10, 12, 14, 52, 44, 502, DateTimeKind.Utc).AddTicks(3950));
+                        .HasDefaultValue(new DateTime(2026, 12, 16, 1, 47, 41, 832, DateTimeKind.Utc).AddTicks(4493));
 
                     b.Property<int>("ImageId")
                         .HasColumnType("int");
@@ -660,7 +691,7 @@ namespace Mimisbrunnr.Persistence.Migrations
                     b.Property<DateTime>("UpdatedAt")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("datetime(6)")
-                        .HasDefaultValue(new DateTime(2026, 10, 12, 14, 52, 44, 502, DateTimeKind.Utc).AddTicks(4556));
+                        .HasDefaultValue(new DateTime(2026, 12, 16, 1, 47, 41, 832, DateTimeKind.Utc).AddTicks(4797));
 
                     b.Property<int>("Year")
                         .HasColumnType("int");
@@ -688,7 +719,7 @@ namespace Mimisbrunnr.Persistence.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("datetime(6)")
-                        .HasDefaultValue(new DateTime(2026, 10, 12, 14, 52, 44, 504, DateTimeKind.Utc).AddTicks(122));
+                        .HasDefaultValue(new DateTime(2026, 12, 16, 1, 47, 41, 833, DateTimeKind.Utc).AddTicks(1664));
 
                     b.Property<string>("FavoriteGame")
                         .IsRequired()
@@ -733,7 +764,7 @@ namespace Mimisbrunnr.Persistence.Migrations
                     b.Property<DateTime>("UpdatedAt")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("datetime(6)")
-                        .HasDefaultValue(new DateTime(2026, 10, 12, 14, 52, 44, 504, DateTimeKind.Utc).AddTicks(681));
+                        .HasDefaultValue(new DateTime(2026, 12, 16, 1, 47, 41, 833, DateTimeKind.Utc).AddTicks(1945));
 
                     b.HasKey("Id");
 
@@ -751,7 +782,7 @@ namespace Mimisbrunnr.Persistence.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("datetime(6)")
-                        .HasDefaultValue(new DateTime(2026, 10, 12, 14, 52, 44, 505, DateTimeKind.Utc).AddTicks(3211));
+                        .HasDefaultValue(new DateTime(2026, 12, 16, 1, 47, 41, 833, DateTimeKind.Utc).AddTicks(7927));
 
                     b.Property<string>("Email")
                         .IsRequired()
@@ -773,7 +804,7 @@ namespace Mimisbrunnr.Persistence.Migrations
                     b.Property<DateTime>("UpdatedAt")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("datetime(6)")
-                        .HasDefaultValue(new DateTime(2026, 10, 12, 14, 52, 44, 505, DateTimeKind.Utc).AddTicks(3832));
+                        .HasDefaultValue(new DateTime(2026, 12, 16, 1, 47, 41, 833, DateTimeKind.Utc).AddTicks(8213));
 
                     b.HasKey("Id");
 
@@ -791,7 +822,7 @@ namespace Mimisbrunnr.Persistence.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("datetime(6)")
-                        .HasDefaultValue(new DateTime(2026, 10, 12, 14, 52, 44, 507, DateTimeKind.Utc).AddTicks(6213));
+                        .HasDefaultValue(new DateTime(2026, 12, 16, 1, 47, 41, 834, DateTimeKind.Utc).AddTicks(9437));
 
                     b.Property<int>("ImageId")
                         .HasColumnType("int");
@@ -810,7 +841,7 @@ namespace Mimisbrunnr.Persistence.Migrations
                     b.Property<DateTime>("UpdatedAt")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("datetime(6)")
-                        .HasDefaultValue(new DateTime(2026, 10, 12, 14, 52, 44, 507, DateTimeKind.Utc).AddTicks(6838));
+                        .HasDefaultValue(new DateTime(2026, 12, 16, 1, 47, 41, 834, DateTimeKind.Utc).AddTicks(9766));
 
                     b.Property<int>("Year")
                         .HasColumnType("int");
@@ -839,7 +870,7 @@ namespace Mimisbrunnr.Persistence.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("datetime(6)")
-                        .HasDefaultValue(new DateTime(2026, 10, 12, 14, 52, 44, 506, DateTimeKind.Utc).AddTicks(5264));
+                        .HasDefaultValue(new DateTime(2026, 12, 16, 1, 47, 41, 834, DateTimeKind.Utc).AddTicks(3893));
 
                     b.Property<int>("ImageId")
                         .HasColumnType("int");
@@ -855,7 +886,7 @@ namespace Mimisbrunnr.Persistence.Migrations
                     b.Property<DateTime>("UpdatedAt")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("datetime(6)")
-                        .HasDefaultValue(new DateTime(2026, 10, 12, 14, 52, 44, 506, DateTimeKind.Utc).AddTicks(5832));
+                        .HasDefaultValue(new DateTime(2026, 12, 16, 1, 47, 41, 834, DateTimeKind.Utc).AddTicks(4187));
 
                     b.Property<int>("Year")
                         .HasColumnType("int");
@@ -885,7 +916,7 @@ namespace Mimisbrunnr.Persistence.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("datetime(6)")
-                        .HasDefaultValue(new DateTime(2026, 10, 12, 14, 52, 44, 511, DateTimeKind.Utc).AddTicks(505));
+                        .HasDefaultValue(new DateTime(2026, 12, 16, 1, 47, 41, 836, DateTimeKind.Utc).AddTicks(4710));
 
                     b.Property<string>("Description")
                         .IsRequired()
@@ -923,7 +954,7 @@ namespace Mimisbrunnr.Persistence.Migrations
                     b.Property<DateTime>("UpdatedAt")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("datetime(6)")
-                        .HasDefaultValue(new DateTime(2026, 10, 12, 14, 52, 44, 511, DateTimeKind.Utc).AddTicks(1057));
+                        .HasDefaultValue(new DateTime(2026, 12, 16, 1, 47, 41, 836, DateTimeKind.Utc).AddTicks(4988));
 
                     b.Property<string>("Website")
                         .IsRequired()
@@ -937,20 +968,216 @@ namespace Mimisbrunnr.Persistence.Migrations
                     b.ToTable("Sponsor", (string)null);
                 });
 
-            modelBuilder.Entity("Mimisbrunnr.Domain.Games.SnakeScore", b =>
+            modelBuilder.Entity("Mimisbrunnr.Domain.Verkiezingsmodule.Kandidaat", b =>
                 {
-                    b.Property<int>("Id").ValueGeneratedOnAdd().HasColumnType("int");
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
                     MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
-                    b.Property<string>("UserId").IsRequired().HasMaxLength(255).HasColumnType("varchar(255)");
-                    b.Property<int>("Width").HasColumnType("int");
-                    b.Property<int>("Height").HasColumnType("int");
-                    b.Property<int>("Score").HasColumnType("int");
+
+                    b.Property<int>("AantalStemmen")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime(6)")
+                        .HasDefaultValue(new DateTime(2026, 12, 16, 1, 47, 41, 837, DateTimeKind.Utc).AddTicks(801));
+
+                    b.Property<bool>("IsDeleted")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("tinyint(1)")
+                        .HasDefaultValue(false);
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("varchar(200)");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime(6)")
+                        .HasDefaultValue(new DateTime(2026, 12, 16, 1, 47, 41, 837, DateTimeKind.Utc).AddTicks(1099));
+
+                    b.Property<int?>("VerkiesbareFunctieId")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
-                    b.HasIndex("UserId");
-                    b.HasIndex("Width", "Height", "UserId", "Score");
-                    b.ToTable("SnakeScores");
-                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", null).WithMany()
-                        .HasForeignKey("UserId").OnDelete(DeleteBehavior.Cascade).IsRequired();
+
+                    b.HasIndex("VerkiesbareFunctieId");
+
+                    b.ToTable("Kandidaat", (string)null);
+                });
+
+            modelBuilder.Entity("Mimisbrunnr.Domain.Verkiezingsmodule.Ronde", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime(6)")
+                        .HasDefaultValue(new DateTime(2026, 12, 16, 1, 47, 41, 837, DateTimeKind.Utc).AddTicks(4195));
+
+                    b.Property<bool>("IsDeleted")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("tinyint(1)")
+                        .HasDefaultValue(false);
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("varchar(200)");
+
+                    b.Property<bool>("Published")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime(6)")
+                        .HasDefaultValue(new DateTime(2026, 12, 16, 1, 47, 41, 837, DateTimeKind.Utc).AddTicks(4442));
+
+                    b.Property<int?>("VerkiezingId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("VerkiezingId");
+
+                    b.ToTable("Ronde", (string)null);
+                });
+
+            modelBuilder.Entity("Mimisbrunnr.Domain.Verkiezingsmodule.VerkiesbareFunctie", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime(6)")
+                        .HasDefaultValue(new DateTime(2026, 12, 16, 1, 47, 41, 838, DateTimeKind.Utc).AddTicks(2401));
+
+                    b.Property<bool>("IsDeleted")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("tinyint(1)")
+                        .HasDefaultValue(false);
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("varchar(200)");
+
+                    b.Property<int?>("RondeId")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("Stembaar")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime(6)")
+                        .HasDefaultValue(new DateTime(2026, 12, 16, 1, 47, 41, 838, DateTimeKind.Utc).AddTicks(2975));
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RondeId");
+
+                    b.ToTable("VerkiesbareFunctie", (string)null);
+                });
+
+            modelBuilder.Entity("Mimisbrunnr.Domain.Verkiezingsmodule.Verkiezing", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime(6)")
+                        .HasDefaultValue(new DateTime(2026, 12, 16, 1, 47, 41, 839, DateTimeKind.Utc).AddTicks(1697));
+
+                    b.Property<DateOnly>("Date")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("date")
+                        .HasDefaultValue(new DateOnly(2026, 12, 16));
+
+                    b.Property<bool>("IsDeleted")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("tinyint(1)")
+                        .HasDefaultValue(false);
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("varchar(200)");
+
+                    b.Property<bool>("Published")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime(6)")
+                        .HasDefaultValue(new DateTime(2026, 12, 16, 1, 47, 41, 839, DateTimeKind.Utc).AddTicks(2073));
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Verkiezing", (string)null);
+                });
+
+            modelBuilder.Entity("Mimisbrunnr.Domain.Verkiezingsmodule.Voter", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("AccountId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime(6)")
+                        .HasDefaultValue(new DateTime(2026, 12, 16, 1, 47, 41, 839, DateTimeKind.Utc).AddTicks(9128));
+
+                    b.Property<bool>("IsDeleted")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("tinyint(1)")
+                        .HasDefaultValue(false);
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime(6)")
+                        .HasDefaultValue(new DateTime(2026, 12, 16, 1, 47, 41, 839, DateTimeKind.Utc).AddTicks(9803));
+
+                    b.Property<int?>("VerkiesbareFunctieId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("VerkiezingId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("VolmachtId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AccountId");
+
+                    b.HasIndex("VerkiesbareFunctieId");
+
+                    b.HasIndex("VerkiezingId");
+
+                    b.HasIndex("VolmachtId");
+
+                    b.ToTable("Voter", (string)null);
                 });
 
             modelBuilder.Entity("AlbumImage", b =>
@@ -1067,6 +1294,15 @@ namespace Mimisbrunnr.Persistence.Migrations
                     b.Navigation("Banner");
                 });
 
+            modelBuilder.Entity("Mimisbrunnr.Domain.Games.SnakeScore", b =>
+                {
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("Mimisbrunnr.Domain.Praesidium.Erelid", b =>
                 {
                     b.HasOne("Mimisbrunnr.Domain.Common.Image", "Image")
@@ -1162,9 +1398,80 @@ namespace Mimisbrunnr.Persistence.Migrations
                     b.Navigation("Logo");
                 });
 
+            modelBuilder.Entity("Mimisbrunnr.Domain.Verkiezingsmodule.Kandidaat", b =>
+                {
+                    b.HasOne("Mimisbrunnr.Domain.Verkiezingsmodule.VerkiesbareFunctie", null)
+                        .WithMany("Kandidaten")
+                        .HasForeignKey("VerkiesbareFunctieId")
+                        .OnDelete(DeleteBehavior.Cascade);
+                });
+
+            modelBuilder.Entity("Mimisbrunnr.Domain.Verkiezingsmodule.Ronde", b =>
+                {
+                    b.HasOne("Mimisbrunnr.Domain.Verkiezingsmodule.Verkiezing", null)
+                        .WithMany("Rondes")
+                        .HasForeignKey("VerkiezingId")
+                        .OnDelete(DeleteBehavior.Cascade);
+                });
+
+            modelBuilder.Entity("Mimisbrunnr.Domain.Verkiezingsmodule.VerkiesbareFunctie", b =>
+                {
+                    b.HasOne("Mimisbrunnr.Domain.Verkiezingsmodule.Ronde", null)
+                        .WithMany("VerkiesbareFuncties")
+                        .HasForeignKey("RondeId")
+                        .OnDelete(DeleteBehavior.Cascade);
+                });
+
+            modelBuilder.Entity("Mimisbrunnr.Domain.Verkiezingsmodule.Voter", b =>
+                {
+                    b.HasOne("Mimisbrunnr.Domain.Accounts.Account", "Account")
+                        .WithMany()
+                        .HasForeignKey("AccountId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Mimisbrunnr.Domain.Verkiezingsmodule.VerkiesbareFunctie", null)
+                        .WithMany("Gestemd")
+                        .HasForeignKey("VerkiesbareFunctieId")
+                        .OnDelete(DeleteBehavior.Cascade);
+
+                    b.HasOne("Mimisbrunnr.Domain.Verkiezingsmodule.Verkiezing", null)
+                        .WithMany("Voters")
+                        .HasForeignKey("VerkiezingId")
+                        .OnDelete(DeleteBehavior.Cascade);
+
+                    b.HasOne("Mimisbrunnr.Domain.Accounts.Account", "Volmacht")
+                        .WithMany()
+                        .HasForeignKey("VolmachtId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Account");
+
+                    b.Navigation("Volmacht");
+                });
+
             modelBuilder.Entity("Mimisbrunnr.Domain.Praesidium.MemberDetails", b =>
                 {
                     b.Navigation("Socials");
+                });
+
+            modelBuilder.Entity("Mimisbrunnr.Domain.Verkiezingsmodule.Ronde", b =>
+                {
+                    b.Navigation("VerkiesbareFuncties");
+                });
+
+            modelBuilder.Entity("Mimisbrunnr.Domain.Verkiezingsmodule.VerkiesbareFunctie", b =>
+                {
+                    b.Navigation("Gestemd");
+
+                    b.Navigation("Kandidaten");
+                });
+
+            modelBuilder.Entity("Mimisbrunnr.Domain.Verkiezingsmodule.Verkiezing", b =>
+                {
+                    b.Navigation("Rondes");
+
+                    b.Navigation("Voters");
                 });
 #pragma warning restore 612, 618
         }

@@ -56,6 +56,7 @@ public class DbSeeder(ApplicationDbContext dbContext, RoleManager<IdentityRole> 
         await roleManager.CreateAsync(new IdentityRole("MediaEditor"));     // Albums aanpassen
         await roleManager.CreateAsync(new IdentityRole("EventEditor"));     // Events aanpassen
         await roleManager.CreateAsync(new IdentityRole("SponsorEditor"));   // Sponsors aanpassen
+        await roleManager.CreateAsync(new IdentityRole("Kiescomite"));      // Verkiezingen aanpassen en zien
         
     }
 
@@ -131,6 +132,7 @@ public class DbSeeder(ApplicationDbContext dbContext, RoleManager<IdentityRole> 
         };
         await userManager.CreateAsync(secretaris, PasswordDefault);
         await userManager.AddToRoleAsync(secretaris, "Commilitones");
+        await userManager.AddToRoleAsync(secretaris, "Kiescomite");
 
         var pr = new IdentityUser
         {
@@ -214,8 +216,8 @@ public class DbSeeder(ApplicationDbContext dbContext, RoleManager<IdentityRole> 
         var users = await dbContext.Users.ToListAsync();
         users.ForEach(u => dbContext.Accounts.Add(new Account(u.UserName!, u.Email!, u.Id)
         {
-            FirstName = "Demo",
-            LastName = "Heimdal"
+            FirstName = u.UserName!.Split('@')[0],
+            LastName = "Demo"
         }));
         
         await dbContext.SaveChangesAsync();

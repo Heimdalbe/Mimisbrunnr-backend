@@ -10,6 +10,7 @@ using Mimisbrunnr.Domain.Membership;
 using Mimisbrunnr.Domain.Games;
 using Mimisbrunnr.Domain.Praesidium;
 using Mimisbrunnr.Domain.Sponsors;
+using Mimisbrunnr.Domain.Verkiezingsmodule;
 
 namespace Mimisbrunnr.Persistence;
 
@@ -39,6 +40,11 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> opts) :
     public DbSet<SuperSchacht> SuperSchachts => Set<SuperSchacht>();
     public DbSet<Sponsor> Sponsors => Set<Sponsor>();
     public DbSet<MembershipFees> MembershipFees => Set<MembershipFees>();
+    public DbSet<Verkiezing> Verkiezingen => Set<Verkiezing>();
+    public DbSet<Ronde> Rondes => Set<Ronde>();
+    public DbSet<VerkiesbareFunctie> VerkiesbareFuncties => Set<VerkiesbareFunctie>();
+    public DbSet<Kandidaat> Kandidaten => Set<Kandidaat>();
+    public DbSet<Voter> Voters => Set<Voter>();
     
     protected override void ConfigureConventions(ModelConfigurationBuilder configurationBuilder)
     {
