@@ -18,17 +18,19 @@ public class VerkiezingsmoduleService(ApplicationDbContext dbContext, ISessionCo
 
     public async Task<Result<VerkiezingsmoduleResponse.GetVerkiezingen>> GetPubVerkiezingen(QueryRequest.SkipTake req, CancellationToken ct)
     {
-        var verkiezingen = await dbContext.Verkiezingen
-            .Include(v => v.Rondes)
-            .Include(v => v.Voters)
+        var query = dbContext.Verkiezingen
+            .AsNoTracking()
+            .Where(v => v.Published);
+
+        var total = await query.CountAsync(ct);
+
+        var verkiezingen = await query
             .OrderByDescending(v => v.Date)
             .ThenByDescending(v => v.Id)
-            .Where(v => v.Published)
             .Skip(req.Skip)
             .Take(req.Take)
+            .AsSplitQuery()
             .ToListAsync(ct);
-
-        var total = await dbContext.Verkiezingen.Where(v => v.Published).CountAsync(ct);
         
         var dtos = verkiezingen.Select(VerkiezingToSimpleDto).ToList().AsReadOnly();
         
@@ -38,11 +40,12 @@ public class VerkiezingsmoduleService(ApplicationDbContext dbContext, ISessionCo
     public async Task<Result<VerkiezingsmoduleResponse.GetVerkiezingen>> GetVerkiezingen(CancellationToken ct)
     {
         var verkiezingen = await dbContext.Verkiezingen
-            .Include(v => v.Rondes)
-            .Include(v => v.Voters)
+            .AsNoTracking()
             .OrderByDescending(v => v.Date)
             .ThenByDescending(v => v.Id)
+            .AsSplitQuery()
             .ToListAsync(ct);
+        
         var dtos = verkiezingen.Select(VerkiezingToSimpleDto).ToList().AsReadOnly();
         
         return Result.Success(new VerkiezingsmoduleResponse.GetVerkiezingen{ Verkiezingen = dtos,  Total = verkiezingen.Count });
@@ -51,6 +54,7 @@ public class VerkiezingsmoduleService(ApplicationDbContext dbContext, ISessionCo
     public async Task<Result<VerkiezingsmoduleResponse.GetVerkiezingVoters>> GetVerkiezingVoters(int verkiezingId, CancellationToken ct)
     {
         var voters = await dbContext.Verkiezingen
+            .AsNoTracking()
             .Where(v => v.Id == verkiezingId)
             .SelectMany(v => v.Voters)
             .Include(v => v.Account)
@@ -65,6 +69,7 @@ public class VerkiezingsmoduleService(ApplicationDbContext dbContext, ISessionCo
     public async Task<Result<VerkiezingsmoduleResponse.GetVerkiezingRondes>> GetPubVerkiezingRondes(int verkiezingId, CancellationToken ct)
     {
         var rondes = await dbContext.Verkiezingen
+            .AsNoTracking()
             .Where(v => v.Id == verkiezingId && v.Published)
             .SelectMany(v => v.Rondes)
             .Where(r => r.Published)
@@ -79,6 +84,7 @@ public class VerkiezingsmoduleService(ApplicationDbContext dbContext, ISessionCo
     public async Task<Result<VerkiezingsmoduleResponse.GetVerkiezingRondes>> GetVerkiezingRondes(int verkiezingId, CancellationToken ct)
     {
         var rondes = await dbContext.Verkiezingen
+            .AsNoTracking()
             .Where(v => v.Id == verkiezingId)
             .SelectMany(v => v.Rondes)
             .OrderByDescending(r => r.Id)
@@ -92,6 +98,7 @@ public class VerkiezingsmoduleService(ApplicationDbContext dbContext, ISessionCo
     public async Task<Result<VerkiezingDto.Detailed>> GetVerkiezing(int id, CancellationToken ct)
     {
         var verkiezing = await dbContext.Verkiezingen
+            .AsNoTracking()
             .Include(v => v.Rondes)
             .Include(v => v.Voters)
             .FirstOrDefaultAsync(v => v.Id == id, ct);
@@ -105,6 +112,7 @@ public class VerkiezingsmoduleService(ApplicationDbContext dbContext, ISessionCo
     public async Task<Result<RondeDto.Detailed>> GetVerkiezingRonde(int rondeId, CancellationToken ct)
     {
         var ronde = await dbContext.Rondes.Include(r => r.VerkiesbareFuncties)
+            .AsNoTracking()
             .FirstOrDefaultAsync(r => r.Id == rondeId, ct);
         
         if (ronde is null)
@@ -116,6 +124,7 @@ public class VerkiezingsmoduleService(ApplicationDbContext dbContext, ISessionCo
     public async Task<Result<VerkiezingsmoduleResponse.GetRondeVerkiesbareFuncties>> GetPubRondeVerkiesbareFuncties(int rondeId, CancellationToken ct)
     {
         var verkiesbareFuncties = await dbContext.Rondes
+            .AsNoTracking()
             .Where(r => r.Id == rondeId && r.Published)
             .SelectMany(v => v.VerkiesbareFuncties)
             .OrderByDescending(r => r.Id)
@@ -129,6 +138,7 @@ public class VerkiezingsmoduleService(ApplicationDbContext dbContext, ISessionCo
     public async Task<Result<VerkiezingsmoduleResponse.GetRondeVerkiesbareFuncties>> GetRondeVerkiesbareFuncties(int rondeId, CancellationToken ct)
     {
         var verkiesbareFuncties = await dbContext.Rondes
+            .AsNoTracking()
             .Where(r => r.Id == rondeId)
             .SelectMany(v => v.VerkiesbareFuncties)
             .OrderByDescending(r => r.Id)
@@ -142,6 +152,7 @@ public class VerkiezingsmoduleService(ApplicationDbContext dbContext, ISessionCo
     public async Task<Result<VerkiesbareFunctieDto.Detailed>> GetRondeVerkiesbareFunctie(int verkiesbareFunctieId, CancellationToken ct)
     {
         var verkiesbareFunctie = await dbContext.VerkiesbareFuncties
+            .AsNoTracking()
             .Include(v => v.Kandidaten)
             .FirstOrDefaultAsync(v => v.Id == verkiesbareFunctieId, ct);
         
@@ -154,6 +165,7 @@ public class VerkiezingsmoduleService(ApplicationDbContext dbContext, ISessionCo
     public async Task<Result<VerkiezingsmoduleResponse.GetVerkiesbareFunctieKandidaten>> GetPubVerkiesbareFunctieKandidaten(int rondeId, int verkiesbareFunctieId, CancellationToken ct)
     {
         var kandidaten = await dbContext.Rondes
+            .AsNoTracking()
             .Where(r => r.Id == rondeId && r.Published)
             .SelectMany(v => v.VerkiesbareFuncties)
             .Where(v => v.Id == verkiesbareFunctieId)
@@ -169,6 +181,7 @@ public class VerkiezingsmoduleService(ApplicationDbContext dbContext, ISessionCo
     public async Task<Result<VerkiezingsmoduleResponse.GetVerkiesbareFunctieKandidaten>> GetVerkiesbareFunctieKandidaten(int verkiesbareFunctieId, CancellationToken ct)
     {
         var kandidaten = await dbContext.VerkiesbareFuncties
+            .AsNoTracking()
             .Where(v => v.Id == verkiesbareFunctieId)
             .SelectMany(v => v.Kandidaten)
             .OrderByDescending(r => r.Id)
@@ -182,6 +195,7 @@ public class VerkiezingsmoduleService(ApplicationDbContext dbContext, ISessionCo
     public async Task<Result<KandidaatDto.Detailed>> GetVerkiesbareFunctieKandidaat(int kandidaatId, CancellationToken ct)
     {
         var kandidaat = await dbContext.Kandidaten
+            .AsNoTracking()
             .FirstOrDefaultAsync(k => k.Id == kandidaatId, ct);
         
         if (kandidaat is null)
@@ -193,26 +207,27 @@ public class VerkiezingsmoduleService(ApplicationDbContext dbContext, ISessionCo
     public async Task<Result<VerkiezingsmoduleResponse.GetOwnedVotes>> GetOwnedVotes(int verkiezingId, CancellationToken ct)
     {
         var principal = sessionContextProvider.User;
-        
+
         if (principal is null)
-            return Result.Unauthorized($"You are not logged in.");
-        
-        var user = await dbContext.Users.FirstOrDefaultAsync(u => u.Id == principal.GetUserId(), cancellationToken: ct);
+            return Result.Unauthorized("You are not logged in.");
 
-        if (user is null)
-            return Result.NotFound($"User not found");
+        var userId = principal.GetUserId();
 
-        var account = await dbContext.Accounts.FirstOrDefaultAsync(a => a.UserId == user.Id, cancellationToken: ct);
-        
+        var account = await dbContext.Accounts
+            .AsNoTracking()
+            .FirstOrDefaultAsync(a => a.UserId == userId, ct);
+
         if (account is null)
-            return Result.NotFound($"Account not found");
+            return Result.NotFound("Account not found");
         
         var rijen = await dbContext.Verkiezingen
             .Where(v => v.Id == verkiezingId)
             .SelectMany(v => v.Voters)
+            .AsNoTracking()
+            .Where(v => v.Account.Id == account.Id ||
+                        v.Volmacht!.Id == account.Id)
             .Include(v => v.Account)
             .Include(v => v.Volmacht)
-            .Where(v => v.Account.Id == account.Id || v.Volmacht!.Id == account.Id)
             .ToListAsync(ct);
 
         var gegeven = rijen.FirstOrDefault(v => v.Account.Id == account.Id && v.Volmacht is not null);
@@ -229,6 +244,7 @@ public class VerkiezingsmoduleService(ApplicationDbContext dbContext, ISessionCo
     public async Task<Result<VerkiezingsmoduleResponse.GetGestemd>> GetGestemd(int verkiesbareFunctieId, CancellationToken ct)
     {
         var accountIds = await dbContext.VerkiesbareFuncties
+            .AsNoTracking()
             .Where(f => f.Id == verkiesbareFunctieId)
             .SelectMany(f => f.Gestemd)
             .Select(v => v.Account.Id)
