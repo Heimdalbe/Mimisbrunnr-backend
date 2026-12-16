@@ -22,6 +22,7 @@ public class EventCalendarTests
         if (e.Start.Value.Month is 3 or 10)
             e.End = e.Start.Value.Date.AddHours(3);
 
+        Assert.True(EventCalendar.CanCreate(e.Start, e.End));
         var result = EventCalendar.Create(e);
 
         Assert.True(result.IsSuccess);
@@ -80,6 +81,7 @@ public class EventCalendarTests
         e.Start = start is null ? null : DateTime.Parse(start);
         e.End = end is null ? null : DateTime.Parse(end);
 
+        Assert.False(EventCalendar.CanCreate(e.Start, e.End));
         Assert.Equal(ResultStatus.Invalid, EventCalendar.Create(e).Status);
     }
 

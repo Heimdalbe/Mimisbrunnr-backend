@@ -52,6 +52,8 @@ public static class EventDto
 
         public required string? ICal { get;set; }
 
+        public bool CanAddToCalendar { get; set; }
+
         public required ImageDto.Simple? Banner {get;set;}
 
         public required SponsorDto.Simple[] Sponsors {get;set;}
