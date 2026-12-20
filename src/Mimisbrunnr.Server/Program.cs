@@ -1,6 +1,7 @@
 using System.Net.Http.Headers;
 using Destructurama;
 using FastEndpoints.Swagger;
+using Microsoft.AspNetCore.HttpLogging;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -27,6 +28,13 @@ try
     Log.Information("Starting web application");
     var builder = WebApplication.CreateBuilder(args);
     
+    builder.Services.AddHttpLogging(options =>
+    {
+        options.LoggingFields = HttpLoggingFields.RequestMethod | HttpLoggingFields.RequestPath |
+                                HttpLoggingFields.ResponseStatusCode | HttpLoggingFields.Duration;
+        options.CombineLogs = true;
+    });
+
     builder.Services
         .AddSerilog((_, lc) => lc.ReadFrom.Configuration(builder.Configuration) // Configuration in AppSettings.json
             .Destructure.UsingAttributes()) // Sensitive data logging
@@ -190,6 +198,7 @@ try
 }
     // Theses middlewares are strict in order of calling!
     app.UseForwardedHeaders()
+        .UseHttpLogging()
         .UseHttpsRedirection()
         //.UseBlazorFrameworkFiles() // Blazor is also served from the API. 
         //.UseStaticFiles()
@@ -202,9 +211,7 @@ try
             o.Endpoints.Configurator = ep =>
             {
                 ep.DontAutoSendResponse();
-                ep.PreProcessor<GlobalRequestLogger>(Order.Before);
                 ep.PostProcessor<GlobalResponseSender>(Order.Before);
-                ep.PostProcessor<GlobalResponseLogger>(Order.Before);
             };
         })
         .UseSwaggerGen();
