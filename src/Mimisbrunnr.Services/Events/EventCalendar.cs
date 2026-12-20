@@ -8,15 +8,21 @@ public static class EventCalendar
 {
     private static readonly TimeZoneInfo Brussels = TimeZoneInfo.FindSystemTimeZoneById("Europe/Brussels");
 
+    public static bool CanCreate(DateTime? start, DateTime? end) =>
+        start is { } first && end is { } last && last > first &&
+        !Brussels.IsInvalidTime(DateTime.SpecifyKind(first, DateTimeKind.Unspecified)) &&
+        !Brussels.IsInvalidTime(DateTime.SpecifyKind(last, DateTimeKind.Unspecified));
+
     public static Result<string> Create(EventDto.Detailed e)
     {
         if (e.Start is null || e.End is null)
             return Result.Invalid(new ValidationError("Start", "Het evenement heeft geen volledige begin- en eindtijd."));
 
+        if (!CanCreate(e.Start, e.End))
+            return Result.Invalid(new ValidationError("End", "Het evenement heeft geen geldige begin- en eindtijd."));
+
         var start = DateTime.SpecifyKind(e.Start.Value, DateTimeKind.Unspecified);
         var end = DateTime.SpecifyKind(e.End.Value, DateTimeKind.Unspecified);
-        if (end <= start || Brussels.IsInvalidTime(start) || Brussels.IsInvalidTime(end))
-            return Result.Invalid(new ValidationError("End", "Het evenement heeft geen geldige begin- en eindtijd."));
 
         string[] lines =
         [
