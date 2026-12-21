@@ -42,9 +42,15 @@ try
         {
             options.AddPolicy("Frontend", policy =>
             {
-                var allowedOrigin = builder.Configuration["Frontend:Origin"]
-                                    ?? throw new InvalidOperationException("Frontend:Origin not configured.");
-                policy.WithOrigins(allowedOrigin)
+                var allowedOrigins = builder.Configuration["Frontend:Origin"]
+                    ?.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+        
+                if (allowedOrigins is null || allowedOrigins.Length == 0)
+                {
+                    throw new InvalidOperationException("Frontend:Origin not configured.");
+                }
+        
+                policy.WithOrigins(allowedOrigins)
                     .AllowAnyHeader()
                     .AllowAnyMethod()
                     .AllowCredentials();
