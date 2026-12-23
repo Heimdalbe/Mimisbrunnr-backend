@@ -70,7 +70,7 @@ public class EventService(ApplicationDbContext dbContext, ISessionContextProvide
             .ToListAsync(cancellationToken: ct);
 
         var dtos = events.Select(EventToSimpleDto)
-            .OrderBy(e => e.Start)
+            .OrderByDescending(e => e.Start)
             .ToList().AsReadOnly();
 
         return Result.Success(new EventResponse.GetEvents { Events = dtos });

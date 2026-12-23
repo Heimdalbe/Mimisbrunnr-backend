@@ -9,7 +9,7 @@ public class GetPraesidiumRoles(IPraesidiumService praesidiumService) : Endpoint
     public override void Configure()
     {
         Get("/api/praesidium/roles");
-        Roles(AppRoles.Hmdl);
+        Roles(AppRoles.Hmdl, AppRoles.Commilitones, AppRoles.Feut, AppRoles.Schacht);
     }
 
     public override Task<Result<PraesidiumResponse.GetPraesidiumRoles>> ExecuteAsync(CancellationToken ct)

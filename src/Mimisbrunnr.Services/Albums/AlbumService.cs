@@ -41,7 +41,7 @@ public class AlbumService(ApplicationDbContext dbContext, IHttpClientFactory htt
         var albums = await dbContext.Albums
             .Include(a => a.CoverImage)
             .ToListAsync(ct);
-        var dtos = albums.Select(AlbumToSimpleDto).ToList().AsReadOnly();
+        var dtos = albums.Select(AlbumToSimpleDto).OrderByDescending(a => a.Date).ToList().AsReadOnly();
         
         return Result.Success(new AlbumResponse.GetAlbums{ Albums = dtos,  Total = albums.Count });
     }

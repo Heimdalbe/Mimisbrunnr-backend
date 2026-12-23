@@ -103,7 +103,7 @@ public class PraesidiumService(ApplicationDbContext dbContext) : IPraesidiumServ
             .Include(p => p.Role)
             .ToListAsync(cancellationToken);
 
-        var praesidiumDtos = praesidium.OrderBy(p => p.Year)
+        var praesidiumDtos = praesidium.OrderByDescending(p => p.Year)
             .ThenBy(p => p.Role.Order).Select(TermToSimpleDto).ToList().AsReadOnly();
 
         return Result.Success(new PraesidiumResponse.GetPraesidiaMembers { Praesidia = praesidiumDtos });
@@ -201,7 +201,7 @@ public class PraesidiumService(ApplicationDbContext dbContext) : IPraesidiumServ
             .ThenInclude(s => s.Type)
             .Include(p => p.Image)
             .ToListAsync(cancellationToken: cancellationToken);
-        var superschachtDtos = superschachts.OrderBy(s=> s.Year).Select(SuperSchachtToSimpleDto).ToList().AsReadOnly();
+        var superschachtDtos = superschachts.OrderByDescending(s=> s.Year).Select(SuperSchachtToSimpleDto).ToList().AsReadOnly();
 
         return Result.Success(new PraesidiumResponse.GetSuperSchachts { Schachts = superschachtDtos });
     }
@@ -265,7 +265,7 @@ public class PraesidiumService(ApplicationDbContext dbContext) : IPraesidiumServ
             .ThenInclude(s => s.Type)
             .Include(p => p.Image)
             .ToListAsync(cancellationToken: cancellationToken);
-        var lustrumDtos = lustrumLids.OrderBy(l => l.Year).Select(LustrumLidToSimpleDto).ToList().AsReadOnly();
+        var lustrumDtos = lustrumLids.OrderByDescending(l => l.Year).Select(LustrumLidToSimpleDto).ToList().AsReadOnly();
 
         return Result.Success(new PraesidiumResponse.GetLustrumLids { LustrumLids = lustrumDtos });
     }

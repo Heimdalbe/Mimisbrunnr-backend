@@ -6,6 +6,6 @@ public partial class AccountResponse
 {
     public class GetAccounts
     {
-        public required IReadOnlyList<AccountDto.Simple> Accounts { get; set; }
+        public required IReadOnlyList<AccountDto.Detailed> Accounts { get; set; }
     }
 }

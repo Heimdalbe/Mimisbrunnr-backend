@@ -45,7 +45,7 @@ public class AccountService(ApplicationDbContext dbContext, ISessionContextProvi
     public async Task<Result<AccountResponse.GetAccounts>> GetAccounts(CancellationToken ct)
     {
         var accounts = await dbContext.Accounts.ToListAsync(ct);
-        var dtos = accounts.Select(AccountToSimpleDto).ToList().AsReadOnly();
+        var dtos = accounts.Select(AccountToDetailedDto).ToList().AsReadOnly();
 
         return Result.Success(new AccountResponse.GetAccounts { Accounts = dtos });
     }
